@@ -1,0 +1,149 @@
+/* Reader demo: the window fills the stage; the cursor clicks through the
+   contents and the page follows. */
+
+.rfx .ss-stage {
+  overflow: hidden;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.rfx .ss-stage * {
+  font-family: inherit;
+}
+
+.rfx-window {
+  position: absolute;
+  background: var(--ss-surface);
+}
+
+.rfx-body {
+  overflow: hidden;
+}
+
+.rfx-app {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 14px;
+  align-items: stretch;
+  height: 100%;
+  padding: 14px;
+}
+
+.rfx-app--stack {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+}
+
+/* ---- Contents ---- */
+
+.rfx-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-lg);
+  background: var(--ss-canvas);
+  font-size: 12px;
+}
+
+.rfx-toc--chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+}
+
+.rfx-toc__head {
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ss-text-faint);
+}
+
+.rfx-toc__row {
+  padding: 4px 7px;
+  border-radius: var(--ss-radius-sm);
+  color: var(--ss-text);
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.rfx-toc--chips .rfx-toc__row {
+  padding: 3px 8px;
+  border: 1px solid var(--ss-line);
+}
+
+.rfx-toc__row[data-active] {
+  background: color-mix(in srgb, var(--ss-accent) 10%, transparent);
+  color: var(--ss-accent);
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.rfx-toc__meta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 10px;
+  color: var(--ss-text-faint);
+  white-space: nowrap;
+}
+
+/* ---- Page ---- */
+
+.rfx-page {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.rfx-page > .ss-bar {
+  transition: width 0.4s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+.rfx-title {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ss-text-strong);
+}
+
+.rfx-callout {
+  margin: 3px 0;
+  padding: 8px 11px;
+  border-left: 2px solid var(--ss-accent);
+  border-radius: var(--ss-radius-sm);
+  background: color-mix(in srgb, var(--ss-accent) 6%, var(--ss-surface));
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.rfx-callout b {
+  font-weight: 700;
+  color: var(--ss-text-strong);
+}
+
+.rfx-takeaways {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.rfx-takeaways__head {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ss-text-faint);
+}
+
+.rfx-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--ss-line);
+  font-size: 10.5px;
+  color: var(--ss-text-faint);
+}

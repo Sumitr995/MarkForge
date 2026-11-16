@@ -25,3 +25,4 @@ assets/
 # build
 dist/
 *.tsbuildinfo
+.playwright-mcp/

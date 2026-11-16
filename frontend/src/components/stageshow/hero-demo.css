@@ -1,0 +1,398 @@
+/* MarkForge hero demo. Corner bleed: the window sits one gutter in from the
+   top-left and runs off the right and bottom; the desktop shows to its left. */
+
+.mfd .ss-stage {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ss-well);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.mfd-window {
+  position: absolute;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.mfd .ss-stage * {
+  font-family: inherit;
+}
+
+/* ---- App body ---- */
+
+.mfd-body {
+  overflow: hidden;
+}
+
+.mfd-app {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+/* The dropzone: the one real control, centered in its panel */
+
+.mfd-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 56px 16px;
+  border: 1.5px dashed var(--ss-line);
+  border-radius: var(--ss-radius-lg);
+  color: var(--ss-text);
+  background: var(--ss-canvas);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mfd-zone svg {
+  color: var(--ss-text-faint);
+}
+
+.mfd-zone__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.mfd-zone__meta {
+  font-size: 11px;
+  color: var(--ss-text-faint);
+}
+
+/* The zone lights up while a file is carried over it */
+
+.mfd-zone[data-over] {
+  border-color: var(--ss-accent);
+  background: color-mix(in srgb, var(--ss-accent) 5%, var(--ss-canvas));
+  box-shadow: inset 0 0 0 2px var(--ss-accent);
+}
+
+/* ---- Upload / distill row ---- */
+
+.mfd-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-lg);
+  background: color-mix(in srgb, var(--ss-accent) 6%, var(--ss-surface));
+  font-size: 13px;
+  transition: background-color 0.6s ease;
+}
+
+.mfd-row[data-busy] {
+  background: var(--ss-surface);
+}
+
+.mfd-row__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.mfd-track {
+  width: 130px;
+  background: color-mix(in srgb, var(--ss-accent) 15%, var(--ss-surface));
+}
+
+.mfd-track .ss-meter__fill {
+  background: var(--ss-accent);
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+.mfd-distilling {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ss-text);
+}
+
+.mfd-row__size {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text);
+}
+
+/* ---- Recent distills: the ordinary rows the new one joins ---- */
+
+.mfd-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mfd-recent__head {
+  padding: 2px 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ss-text-faint);
+}
+
+.mfd-recent__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: var(--ss-radius-md);
+  font-size: 13px;
+  color: var(--ss-text-strong);
+}
+
+.mfd-recent__row:nth-child(odd) {
+  background: color-mix(in srgb, var(--ss-line) 30%, transparent);
+}
+
+.mfd-recent__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.mfd-recent__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.mfd-recent__size {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text);
+}
+
+/* ---- Reader: contents + page ---- */
+
+.mfd-reader {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.mfd-reader[data-compact] {
+  grid-template-columns: 118px 1fr;
+  gap: 10px;
+}
+
+.mfd-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-lg);
+  background: var(--ss-canvas);
+  font-size: 12px;
+}
+
+.mfd-toc__head {
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ss-text-faint);
+}
+
+.mfd-toc__row {
+  padding: 4px 7px;
+  border-radius: var(--ss-radius-sm);
+  color: var(--ss-text);
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mfd-toc__row[data-active] {
+  background: color-mix(in srgb, var(--ss-accent) 10%, transparent);
+  color: var(--ss-accent);
+  font-weight: 600;
+}
+
+.mfd-ready {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.mfd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--ss-radius-pill);
+  background: color-mix(in srgb, var(--ss-success, #30a46c) 12%, transparent);
+  color: var(--ss-success, #30a46c);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mfd-page {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.mfd-page__title {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ss-text-strong);
+}
+
+.mfd-callout {
+  margin: 3px 0;
+  padding: 8px 11px;
+  border-left: 2px solid var(--ss-accent);
+  border-radius: var(--ss-radius-sm);
+  background: color-mix(in srgb, var(--ss-accent) 6%, var(--ss-surface));
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.mfd-callout__label {
+  font-weight: 700;
+  color: var(--ss-text-strong);
+}
+
+.mfd-callout--plain {
+  border-left-color: var(--ss-line);
+  background: var(--ss-canvas);
+}
+
+/* ---- The file on the desktop ---- */
+
+.mfd-desk {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 104px;
+  font-size: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.mfd-desk[data-lifted] {
+  opacity: 0.45;
+}
+
+.mfd-desk__name {
+  padding: 1px 5px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.mfd-pdf {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 56px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.16), 0 2px 6px -2px rgba(0, 0, 0, 0.22);
+  clip-path: polygon(0 0, 70% 0, 100% 23%, 100% 100%, 0 100%);
+}
+
+.mfd-pdf::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30%;
+  height: 23%;
+  background: linear-gradient(225deg, transparent 50%, #e4e4e7 50%);
+}
+
+.mfd-pdf__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  padding: 2px 0;
+  background: #e5484d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 13px;
+  text-align: center;
+}
+
+.mfd-pdf[data-small] {
+  flex-shrink: 0;
+  width: 15px;
+  height: 19px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #c9c9ce;
+  clip-path: none;
+}
+
+.mfd-pdf[data-small]::before {
+  display: none;
+}
+
+.mfd-pdf[data-small] .mfd-pdf__band {
+  bottom: 4px;
+  height: 5px;
+  padding: 0;
+}
+
+/* ---- The drag image: the icon and its name on a selection pill ---- */
+
+.mfd-drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.mfd-drag[data-show] {
+  opacity: 0.85;
+}
+
+.mfd-drag__inner {
+  /* Laid out exactly as the desktop icon, so the pickup never doubles it */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 104px;
+  font-size: 12px;
+  will-change: transform;
+}
+
+.mfd-drag[data-dropped] {
+  opacity: 0;
+  transition: opacity 0.22s ease-in;
+}
+
+.mfd-drag[data-dropped] .mfd-drag__inner {
+  transform: scale(0.5);
+  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mfd-drag__name {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ss-accent);
+  color: #fff;
+  white-space: nowrap;
+  line-height: 1.35;
+}
