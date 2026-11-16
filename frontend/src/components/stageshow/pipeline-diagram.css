@@ -1,0 +1,51 @@
+.plz .ss-stage {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.plz .ss-stage * {
+  font-family: inherit;
+}
+
+.plz-nodes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 150px;
+  height: 100%;
+  padding: 0 24px;
+}
+
+.plz-nodes[data-col] {
+  flex-direction: column;
+  gap: 52px;
+  padding: 28px 0;
+}
+
+.plz-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 118px;
+  padding: 12px 18px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-lg);
+  background: var(--ss-surface);
+  text-align: center;
+}
+
+.plz-node b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ss-text-strong);
+}
+
+.plz-node__sub {
+  font-size: 11px;
+  color: var(--ss-text-faint);
+}
+
+.plz-line .ss-connector__label,
+.plz .ss-connector__label {
+  font-size: 11px;
+}

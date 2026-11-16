@@ -26,3 +26,6 @@ assets/
 dist/
 *.tsbuildinfo
 .playwright-mcp/
+
+.agents/
+skills-lock.json
