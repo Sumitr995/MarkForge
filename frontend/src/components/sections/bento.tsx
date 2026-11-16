@@ -143,40 +143,58 @@ function StatTile() {
   return (
     <Tile delay={STEP} onEnter={replay} className="bg-surface-dark !border-ink">
       <p className="font-mono text-[14px] font-bold text-white">
-        Ready fast.
+        Token-cheap.
       </p>
       <p className="mt-1 font-mono text-[12px] leading-5 text-white/50">
-        For a 30-page paper.
+        The LLM never parses your PDF — local extraction does.
       </p>
       <div className="mt-auto pt-4">
-        <StatNumber key={run} />
+        <TokenRun key={run} />
       </div>
     </Tile>
   );
 }
 
-function StatNumber() {
-  const ref = useRef<HTMLSpanElement>(null);
+function TokenRun() {
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const [secs, setSecs] = useState(0);
+  const [k, setK] = useState(30);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     if (!inView) return;
-    const c = animate(0, 20, {
-      duration: 1.1,
-      ease: "easeOut",
-      onUpdate: (v) => setSecs(Math.round(v)),
+    const c = animate(30, 0, {
+      duration: 1.5,
+      ease: "easeInOut",
+      onUpdate: (v) => setK(Math.round(v)),
+      onComplete: () => setDone(true),
     });
     return () => c.stop();
   }, [inView]);
 
   return (
-    <span
-      ref={ref}
-      className="font-mono text-[44px] font-bold leading-none tracking-tight text-white whitespace-nowrap"
-    >
-      ~{secs}s
-    </span>
+    <div ref={ref}>
+      <p className="font-mono text-[11px] text-white/40">
+        Direct PDF → LLM: <s>~30k tokens</s>
+      </p>
+      <div className="mt-1 flex items-baseline gap-2 whitespace-nowrap">
+        <span className="font-mono text-[44px] font-bold leading-none tracking-tight text-white">
+          {k > 0 ? `~${k}k` : "0"}
+        </span>
+        <span className="font-mono text-[12px] text-white/60">
+          tokens to read it
+        </span>
+      </div>
+      {done ? (
+        <motion.span
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-2 inline-flex items-center gap-1 rounded-[4px] bg-success/15 px-2 py-0.5 font-mono text-[10px] text-success"
+        >
+          <Check size={10} /> 10–30× cheaper, end to end
+        </motion.span>
+      ) : null}
+    </div>
   );
 }
 
