@@ -4,5 +4,4 @@ dist
 uploads/temp
 uploads/assets
 .env
-.env.local
-.env.production
+.env.*

@@ -204,12 +204,12 @@ PYTHON_PATH=              # auto: ../python/.venv/bin/python → /usr/local/bin/
 PYTHON_SCRIPT=            # auto: ../python/scripts/convert.py → /app/python/scripts/convert.py
 ASSETS_DIR=               # default: uploads/assets → /app/backend/uploads/assets
 BACKEND_URL=http://localhost:5000 # prod: https://markforge.onrender.com (asset base)
-FRONTEND_ORIGIN=          # optional extra exact CORS origin (Vercel production domain is allowed by default)
+FRONTEND_ORIGIN=https://markforge-sumitr995.vercel.app # exact frontend origin allowed by backend CORS; use http://localhost:3000 locally
 MAX_FILE_SIZE_MB=20       # server-enforced upload cap (magic-bytes verified)
 ASSET_RETENTION_MS=86400000
 ```
 
-`PYTHON_PATH/SCRIPT/ASSETS_DIR/BACKEND_URL` are all auto-detected if empty — see `backend/src/config/env.ts:26` + `markdown.service.ts:12`. Set them only in Docker/Render.
+`PYTHON_PATH/SCRIPT/ASSETS_DIR/BACKEND_URL` are all auto-detected if empty — see `backend/src/config/env.ts:26` + `markdown.service.ts:12`. Set them only in Docker/Render. Configure `FRONTEND_ORIGIN` in the backend environment (Render for production); it is required in production.
 
 **Frontend `frontend/.env.example`**
 

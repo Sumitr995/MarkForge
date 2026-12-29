@@ -13,7 +13,9 @@ python/.venv
 
 # Env
 .env
+.env.*
 **/.env
+**/.env.*
 
 # Uploads (ephemeral)
 backend/uploads/temp

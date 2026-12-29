@@ -20,14 +20,7 @@ app.set("trust proxy", 1);
 
 app.use(helmet());
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  "http://localhost:5000",
-  "https://markforge.app",
-  "https://markforge-sumitr995.vercel.app",
-  ...(env.FRONTEND_ORIGIN ? [env.FRONTEND_ORIGIN] : []),
-  ...(env.BACKEND_URL ? [env.BACKEND_URL] : []),
-];
+const allowedOrigins = [env.FRONTEND_ORIGIN, env.BACKEND_URL].filter(Boolean);
 
 app.use(
   cors({

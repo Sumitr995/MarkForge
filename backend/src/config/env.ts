@@ -4,6 +4,7 @@ import { z } from "zod";
 
 // Load env in order: .env -> .env.local / .env.production
 // dotenv by default loads .env only — Next.js-style .env.local/.env.production are NOT auto-loaded in Express
+const runtimeEnv = { ...process.env };
 const nodeEnv = process.env.NODE_ENV || "development";
 
 // 1) base .env (if exists)
@@ -23,6 +24,10 @@ if (nodeEnv === "development") {
   });
 }
 
+for (const [key, value] of Object.entries(runtimeEnv)) {
+  if (value !== undefined) process.env[key] = value;
+}
+
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   NODE_ENV: z
@@ -35,7 +40,7 @@ const envSchema = z.object({
   PYTHON_SCRIPT: z.string().optional().default(""),
   ASSETS_DIR: z.string().optional().default(""),
   BACKEND_URL: z.string().optional().default(""),
-  FRONTEND_ORIGIN: z.string().optional().default(""),
+  FRONTEND_ORIGIN: z.string().trim().default(""),
   ASSET_RETENTION_MS: z.coerce
     .number()
     .int()
@@ -59,6 +64,11 @@ function loadEnv(): Env {
   if (env.NODE_ENV === "production" && !env.GROQ_API_KEY) {
     throw new Error(
       "Invalid environment configuration: GROQ_API_KEY is required in production",
+    );
+  }
+  if (env.NODE_ENV === "production" && !env.FRONTEND_ORIGIN) {
+    throw new Error(
+      "Invalid environment configuration: FRONTEND_ORIGIN is required in production",
     );
   }
   return env;
