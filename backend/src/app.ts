@@ -23,8 +23,8 @@ app.use(helmet());
 const allowedOrigins = [
   "http://localhost:3000",
   "http://localhost:5000",
-  "https://markforge.sumitr995.me",
   "https://markforge.app",
+  "https://markforge-sumitr995.vercel.app",
   ...(env.FRONTEND_ORIGIN ? [env.FRONTEND_ORIGIN] : []),
   ...(env.BACKEND_URL ? [env.BACKEND_URL] : []),
 ];

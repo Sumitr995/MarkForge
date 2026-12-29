@@ -12,9 +12,9 @@
 
 **Transform dense PDFs into structured, readable documents. Not a summary. Not a chatbot.**
 
-[![Live](https://img.shields.io/badge/live-markforge.sumitr995.me-30D158?style=flat-square)](https://markforge.sumitr995.me) [![API](https://img.shields.io/badge/API-markforge.onrender.com-007AFF?style=flat-square)](https://markforge.onrender.com/api/v1/health) [![Stack](https://img.shields.io/badge/stack-React%20%7C%20Express%20%7C%20Python%203.12-black?style=flat-square)](#tech-stack) [![Groq](https://img.shields.io/badge/AI-Groq%20llama--3.3--70b-FF6B35?style=flat-square)](#how-it-works) [![License](https://img.shields.io/badge/license-MIT-30D158?style=flat-square)](#license)
+[![Live](https://img.shields.io/badge/live-markforge--sumitr995.vercel.app-30D158?style=flat-square)](https://markforge-sumitr995.vercel.app) [![API](https://img.shields.io/badge/API-markforge.onrender.com-007AFF?style=flat-square)](https://markforge.onrender.com/api/v1/health) [![Stack](https://img.shields.io/badge/stack-React%20%7C%20Express%20%7C%20Python%203.12-black?style=flat-square)](#tech-stack) [![Groq](https://img.shields.io/badge/AI-Groq%20llama--3.3--70b-FF6B35?style=flat-square)](#how-it-works) [![License](https://img.shields.io/badge/license-MIT-30D158?style=flat-square)](#license)
 
-[Live Demo](https://markforge.sumitr995.me/app) • [API Docs](#api) • [Architecture](./Context/ARCHITECTURE.md) • [Report Bug](https://github.com/Sumitr995/MarkForge/issues)
+[Live Demo](https://markforge-sumitr995.vercel.app/app) • [API Docs](#api) • [Architecture](./Context/ARCHITECTURE.md) • [Report Bug](https://github.com/Sumitr995/MarkForge/issues)
 
 </div>
 
@@ -36,11 +36,9 @@ MarkForge = `MarkItDown (0 tokens) + Groq on clean markdown ($0.01–$0.04)` →
 
 | Service | URL | Status |
 |---|---|---|
-| **Frontend** | [`markforge.sumitr995.me`](https://markforge.sumitr995.me) (Vercel) | `Vite + React 19` |
+| **Frontend** | [`markforge-sumitr995.vercel.app`](https://markforge-sumitr995.vercel.app) (Vercel) | `Vite + React 19` |
 | **API** | [`markforge.onrender.com`](https://markforge.onrender.com/api/v1/health) (Render) | `Express 5 + Python 3.12` |
 | **Demo PDF** | [`/demo/Sumit_Resume.pdf`](./frontend/public/demo/Sumit_Resume.pdf) | One-click `Try demo` on `/app` |
-
-Custom domain: `sumitr995.me` on Namecheap → `CNAME markforge → cname.vercel-dns.com`, `CNAME api.markforge → markforge.onrender.com`.
 
 ---
 
@@ -53,7 +51,7 @@ Custom domain: `sumitr995.me` on Namecheap → `CNAME markforge → cname.vercel
 | <img src="frontend/public/assets/landing-page.png" width="320" alt="Landing" /> | <img src="frontend/public/assets/upload-page.png" width="320" alt="Upload" /> | <img src="frontend/public/assets/reading-experience.png" width="320" alt="Reading" /> |
 | Hero — ASCII + CTA | Drop PDF → 20 MB → `Need sample PDF?` → `Sumit_Resume.pdf` | TOC + callouts + gallery + copy/export |
 
-Try: `https://markforge.sumitr995.me/app` → `Need sample PDF? Try Sumit_Resume.pdf →` — no upload needed.
+Try: `https://markforge-sumitr995.vercel.app/app` → `Need sample PDF? Try Sumit_Resume.pdf →` — no upload needed.
 
 **Before → After**
 
@@ -206,7 +204,7 @@ PYTHON_PATH=              # auto: ../python/.venv/bin/python → /usr/local/bin/
 PYTHON_SCRIPT=            # auto: ../python/scripts/convert.py → /app/python/scripts/convert.py
 ASSETS_DIR=               # default: uploads/assets → /app/backend/uploads/assets
 BACKEND_URL=http://localhost:5000 # prod: https://markforge.onrender.com (asset base)
-FRONTEND_ORIGIN=          # single extra origin allowed via CORS (empty = localhost + prod defaults)
+FRONTEND_ORIGIN=          # optional extra exact CORS origin (Vercel production domain is allowed by default)
 MAX_FILE_SIZE_MB=20       # server-enforced upload cap (magic-bytes verified)
 ASSET_RETENTION_MS=86400000
 ```
@@ -219,7 +217,7 @@ ASSET_RETENTION_MS=86400000
 # "" = same-origin (Vite proxy in dev, Vercel rewrite in prod)
 VITE_API_URL=https://markforge.onrender.com
 VITE_API_PUBLIC_URL=https://markforge.onrender.com
-VITE_SITE_URL=https://markforge.sumitr995.me
+VITE_SITE_URL=https://markforge-sumitr995.vercel.app
 ```
 
 `VITE_API_URL` drives `API_URL` (`frontend/src/lib/constants.ts:3`), `VITE_SITE_URL` drives OG/curl examples.
@@ -237,7 +235,7 @@ curl -X POST https://markforge.onrender.com/api/v1/documents/upload \
 # → { "success": true, "data": { "originalName": "paper.pdf", "markdown": "# ...", "assets": [{ "type":"image","path":"https://.../uploads/temp/assets/xxx.png","page":1 }] } }
 
 # Try demo PDF (no local file needed)
-curl -s https://markforge.sumitr995.me/demo/Sumit_Resume.pdf -o /tmp/demo.pdf
+curl -s https://markforge-sumitr995.vercel.app/demo/Sumit_Resume.pdf -o /tmp/demo.pdf
 curl -X POST https://markforge.onrender.com/api/v1/documents/upload -F file=@/tmp/demo.pdf
 
 # Health
@@ -308,9 +306,8 @@ Deep dive: [`Context/ARCHITECTURE.md`](./Context/ARCHITECTURE.md) — request/ru
   ```
   VITE_API_URL=https://markforge.onrender.com
   VITE_API_PUBLIC_URL=https://markforge.onrender.com
-  VITE_SITE_URL=https://markforge.sumitr995.me
+  VITE_SITE_URL=https://markforge-sumitr995.vercel.app
   ```
-* Custom domain: Vercel → Domains → `markforge.sumitr995.me` → Namecheap `CNAME markforge → cname.vercel-dns.com` → auto SSL
 
 **Docker locally**
 
@@ -346,7 +343,7 @@ See [`Context/ROADMAP.md`](./Context/ROADMAP.md)
 
 **Sumit Rathod — @Sumitr995** · Mumbai, India · Full Stack / Cloud / Realtime
 
-[Portfolio](https://sumitr995.me) · [GitHub](https://github.com/Sumitr995) · [Project Repo](https://github.com/Sumitr995/MarkForge) · [LinkedIn](https://www.linkedin.com/in/Sumitr995/)
+[Portfolio](https://sumitr995.vercel.app) · [GitHub](https://github.com/Sumitr995) · [Project Repo](https://github.com/Sumitr995/MarkForge) · [LinkedIn](https://www.linkedin.com/in/Sumitr995/)
 
 > Solo indie — no team, no tracking. PRs welcome.
 

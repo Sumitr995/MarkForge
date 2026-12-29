@@ -28,7 +28,7 @@ export function Footer() {
           <div>
             <div className="font-bold text-ink mb-3 tracking-wide uppercase text-[11px]">Connect</div>
             <ul className="space-y-1.5 text-mute">
-              <li><a href="https://sumitr995.me" target="_blank" rel="noreferrer" className="hover:text-ink">Portfolio ↗</a></li>
+              <li><a href="https://sumitr995.vercel.app" target="_blank" rel="noreferrer" className="hover:text-ink">Portfolio ↗</a></li>
               <li><a href="https://www.linkedin.com/in/Sumitr995/" target="_blank" rel="noreferrer" className="hover:text-ink">LinkedIn ↗</a></li>
               <li><a href="https://github.com/Sumitr995/MarkForge" target="_blank" rel="noreferrer" className="hover:text-ink">Project ↗</a></li>
             </ul>
@@ -50,7 +50,7 @@ export function Footer() {
               <span className="text-ash">(@Sumitr995)</span> — Full Stack · Mumbai. No tracking.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <a href="https://sumitr995.me" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-[4px] bg-surface-card border border-hairline px-2 py-1 font-mono text-[11px] text-ink hover:bg-canvas transition-colors">
+              <a href="https://sumitr995.vercel.app" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-[4px] bg-surface-card border border-hairline px-2 py-1 font-mono text-[11px] text-ink hover:bg-canvas transition-colors">
                 <img src="https://avatars.githubusercontent.com/u/182794567?v=4" alt="" className="h-3 w-3 rounded-full object-cover" loading="lazy" /> Portfolio ↗
               </a>
               <a href="https://github.com/Sumitr995/MarkForge" target="_blank" rel="noreferrer" className="inline-flex rounded-[4px] bg-ink px-2 py-1 font-mono text-[11px] text-canvas hover:bg-ink-deep">GitHub ↗</a>
